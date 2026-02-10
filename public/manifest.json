@@ -1,11 +1,11 @@
 {
-  "name": "Food Calorie Scanner",
-  "short_name": "FoodCal",
-  "description": "Take a photo of food to estimate calories",
+  "name": "Flight Tracker",
+  "short_name": "Flights",
+  "description": "Track flights live by route - Search, view status, and follow flights on the map",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#22c55e",
+  "theme_color": "#2563eb",
   "orientation": "portrait",
   "icons": [
     {
@@ -20,8 +20,5 @@
       "type": "image/svg+xml",
       "purpose": "maskable any"
     }
-  ],
-  "features": [
-    "camera"
   ]
 }
