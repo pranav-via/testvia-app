@@ -1,0 +1,412 @@
+[
+    {
+        "id": "event-2009-riots",
+        "date": "2009-07-05",
+        "title": "Ürümqi Riots",
+        "summary": "Ethnic violence between Uyghurs and Han Chinese in Ürümqi results in approximately 200 deaths. The event becomes a turning point, leading to increased security measures that set the stage for future securitization policies.",
+        "location": "Ürümqi, Xinjiang",
+        "impactLevel": "high",
+        "tags": ["violence", "precursor", "security"],
+        "citations": ["hrw-2018", "shmuel-2020"]
+    },
+    {
+        "id": "event-2014-xi-speech",
+        "date": "2014-05-28",
+        "title": "Xi Jinping's 'Strike Hard' Speech",
+        "summary": "President Xi Jinping addresses the Second Central Xinjiang Work Symposium, calling for 'unremitting' efforts against terrorism and extremism. This speech marks the beginning of a harsh securitization approach in Xinjiang, emphasizing cultural assimilation and strict control.",
+        "location": "Beijing",
+        "impactLevel": "high",
+        "tags": ["policy", "security", "leadership"],
+        "citations": ["ccp-2014", "hrw-2018"]
+    },
+    {
+        "id": "event-2014-counter-extremism",
+        "date": "2014-05-29",
+        "title": "Regional Counter-Extremism Regulation",
+        "summary": "Xinjiang regional government passes regulations identifying 'extremist' behaviors, including wearing veils, naming children with religious names, and religious education. The regulations expand the definition of extremism and provide legal basis for targeting religious practices.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["policy", "legal", "religious-persecution"],
+        "citations": ["hrw-2018", "xinjiang-gov-2017"]
+    },
+    {
+        "id": "event-2017-pet-camp",
+        "date": "2017-02-01",
+        "title": "First 'Political Education' Camps Reported",
+        "summary": "Reports emerge of the first 'vocational education and training centers' in Xinjiang. Initially presented as voluntary programs, these facilities would later be revealed as mass detention centers holding millions of Uyghurs and other Muslim minorities.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["detention", "policy"],
+        "citations": ["hrw-2018", "zenz-2019", "apsa-2021"]
+    },
+    {
+        "id": "event-2017-chen-arrival",
+        "date": "2017-08-01",
+        "title": "Chen Quanguo Appointed Party Secretary",
+        "summary": "Chen Quanguo, former Party Secretary of Tibet, is appointed to Xinjiang. He immediately implements the 'People's War on Terror' strategy, introducing unprecedented surveillance measures, mandatory DNA collection, and the expansion of the detention system.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["leadership", "security", "surveillance"],
+        "citations": ["washington-post-2019", "npr-2019", "zenz-2019"]
+    },
+    {
+        "id": "event-2017-surveillance-expansion",
+        "date": "2017-09-01",
+        "title": "Comprehensive Surveillance System Deployment",
+        "summary": "Xinjiang authorities deploy massive surveillance infrastructure including facial recognition cameras, QR code checkpoints, and mandatory data collection. The system requires residents' biometric data, creating a 'social credit' system specific to Xinjiang.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["surveillance", "technology", "policy"],
+        "citations": ["washington-post-2019", "guardian-2020", "bbc-2021"]
+    },
+    {
+        "id": "event-2017-extremism-regulation",
+        "date": "2017-03-29",
+        "title": "Implementation of Counter-Extremism Law",
+        "summary": "Xinjiang issues detailed regulations implementing China's national counter-extremism law, listing 15 types of prohibited behavior including rejecting radio and television programs, refusing to watch state media, and wearing Islamic veils.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["legal", "policy", "religious-persecution"],
+        "citations": ["xinjiang-gov-2017", "hrw-2018"]
+    },
+    {
+        "id": "event-2018-camp-explosion",
+        "date": "2018-01-01",
+        "title": "Mass Expansion of Detention Camps",
+        "summary": "Satellite imagery and construction documents reveal the rapid construction and expansion of detention facilities across Xinjiang. Estimates suggest hundreds of new facilities are built or expanded, holding between 1 and 3 million people.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["detention", "infrastructure"],
+        "citations": ["apsa-2021", "zenz-2019", "bbc-2021"]
+    },
+    {
+        "id": "event-2018-hrw-report",
+        "date": "2018-09-09",
+        "title": "Human Rights Watch Publishes Comprehensive Report",
+        "summary": "Human Rights Watch releases 'Eradicating Ideological Viruses,' documenting the mass detention system, forced political indoctrination, and systematic targeting of Uyghurs and other Muslim minorities. The report provides detailed testimonies from former detainees.",
+        "location": "Global",
+        "impactLevel": "medium",
+        "tags": ["reporting", "international-response"],
+        "citations": ["hrw-2018"]
+    },
+    {
+        "id": "event-2018-family-separation",
+        "date": "2018-06-01",
+        "title": "Mass Family Separation Policy",
+        "summary": "Reports emerge of children being separated from detained parents and placed in state-run orphanages and boarding schools. The policy is part of a broader effort to sever familial and cultural bonds and indoctrinate children with Han Chinese culture.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["family-separation", "cultural-erasure", "detention"],
+        "citations": ["nyt-2019", "hrp-2019"]
+    },
+    {
+        "id": "event-2018-un-signatories",
+        "date": "2018-08-10",
+        "title": "UN Statement by 37 Countries",
+        "summary": "Thirty-seven countries issue a statement at the UN Human Rights Council expressing concern about 'credible reports of mass arbitrary detentions' and calling on China to end its Xinjiang policies. This marks the first major international collective response.",
+        "location": "Geneva",
+        "impactLevel": "medium",
+        "tags": ["international-response", "diplomatic"],
+        "citations": ["un-ohchr-2022"]
+    },
+    {
+        "id": "event-2019-kashgar-mosques",
+        "date": "2019-04-01",
+        "title": "Systematic Mosque Destruction",
+        "summary": "Independent researchers document the destruction or demolition of approximately 10,000 mosques in Xinjiang, representing about 65% of the region's total. Major historical sites including the Ordam Mosque in Kashgar are destroyed.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["cultural-erasure", "religious-persecution"],
+        "citations": ["hrw-2018", "bbc-2021"]
+    },
+    {
+        "id": "event-2019-forced-labor",
+        "date": "2019-03-01",
+        "title": "Forced Labor Program Revealed",
+        "summary": "Investigations reveal that detainees are transferred from camps to factories where they work under conditions that meet international definitions of forced labor. Companies around the world are linked to this labor supply chain.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["forced-labor", "economic", "detention"],
+        "citations": ["aspi-2020", "bbc-2021"]
+    },
+    {
+        "id": "event-2019-amnesty-report",
+        "date": "2019-01-01",
+        "title": "Amnesty International's Massive Disappearances Report",
+        "summary": "Amnesty International documents cases of tens of thousands of Uyghurs and other ethnic minorities arbitrarily detained without charge or trial. The report highlights the use of torture, brainwashing, and political indoctrination in camps.",
+        "location": "Global",
+        "impactLevel": "medium",
+        "tags": ["reporting", "detention", "international-response"],
+        "citations": ["amnesty-2018"]
+    },
+    {
+        "id": "event-2019-us-sanctions",
+        "date": "2019-10-08",
+        "title": "U.S. Imposes Visa Sanctions",
+        "summary": "The United States imposes visa restrictions on Chinese government and Communist Party officials believed to be responsible for the detention of Muslims in Xinjiang, marking the first concrete Western government action.",
+        "location": "Washington, D.C.",
+        "impactLevel": "medium",
+        "tags": ["sanctions", "international-response", "diplomatic"],
+        "citations": ["us-state-2021"]
+    },
+    {
+        "id": "event-2019-xinjiang-data-project",
+        "date": "2019-11-01",
+        "title": "Xinjiang Data Project Reveals Camp Scale",
+        "summary": "The Xinjiang Data Project systematically documents detention facilities across Xinjiang using satellite imagery, identifying over 380 suspected detention sites. The research provides unprecedented detail on the scale and nature of the camp system.",
+        "location": "Global",
+        "impactLevel": "high",
+        "tags": ["reporting", "detention", "technology"],
+        "citations": ["apsa-2021", "zenz-2019"]
+    },
+    {
+        "id": "event-2020-birth-control",
+        "date": "2020-06-29",
+        "title": "Forced Birth Control Implementation",
+        "summary": "Research documents comprehensive campaigns of forced birth control in Xinjiang, including involuntary sterilization, forced IUD implantationries, and abortion. Uyghur birth rates in Xinjiang plummet by over 80% between 2015 and 2018.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["forced-birth-control", "population-control", "human-rights-violations"],
+        "citations": ["zenz-ncm-2020", "un-ohchr-2022"]
+    },
+    {
+        "id": "event-2020-aspi-forced-labor",
+        "date": "2020-03-01",
+        "title": "ASPI Report on Forced Labor Supply Chain",
+        "summary": "The Australian Strategic Policy Institute releases 'Uyghurs for Sale,' documenting how over 80,000 Uyghurs have been transferred to factories across China supplying major global brands including Apple, Nike, BMW, and Samsung.",
+        "location": "Global",
+        "impactLevel": "high",
+        "tags": ["forced-labor", "international-response", "economic"],
+        "citations": ["aspi-2020"]
+    },
+    {
+        "id": "event-2020-nz-un",
+        "date": "2020-10-06",
+        "title": "39 Countries Issue Joint Statement at UN",
+        "summary": "Thirty-nine countries issue a joint statement at the UN expressing grave concern about human rights violations in Xinjiang and calling for independent UN access. This represents35 represents growing international condemnation.",
+        "location": "Geneva",
+        "impactLevel": "medium",
+        "tags": ["international-response", "diplomatic"],
+        "citations": ["un-ohchr-2022"]
+    },
+    {
+        "id": "event-2021-us-genocide",
+        "date": "2021-01-19",
+        "title": "U.S. Formally Declares Genocide",
+        "summary": "The U.S. State Department formally declares that China's actions in Xinjiang constitute genocide and crimes against humanity against Uyghurs and other Muslim minorities. This is the first government to officially use the genocide designation.",
+        "location": "Washington, D.C.",
+        "impactLevel": "high",
+        "tags": ["international-response", "legal", "sanctions"],
+        "citations": ["us-state-2021"]
+    },
+    {
+        "id": "event-2021-canada-genocide",
+        "date": "2021-02-22",
+        "title": "Canadian Parliament Declares Genocide",
+        "summary": "Parliament of Canada passes a motion declaring China's treatment of Uyghurs to be genocide. While not government policy, the statement marks an important international step and increases pressure for action.",
+        "location": "Ottawa",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["canada-parl-2021"]
+    },
+    {
+        "id": "event-2021-dutch-parliament",
+        "date": "2021-02-25",
+        "title": "Dutch Parliament Genocide Motion",
+        "summary": "The Netherlands becomes the first European country's parliament to formally recognize the treatment of Uyghurs as genocide. The motion passes with significant majority support from multiple parties.",
+        "location": "The Hague",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["ipu-2021"]
+    },
+    {
+        "id": "event-2021-lithuania-genocide",
+        "date": "2021-05-20",
+        "title": "Lithuania Recognizes Genocide",
+        "summary": "Lithuania's parliament becomes the first national legislature in the EU to formally recognize China's actions as genocide against the Uyghur people. The resolution calls for UN investigation and sanctions.",
+        "location": "Vilnius",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["ipu-2021"]
+    },
+    {
+        "id": "event-2021-un-urging",
+        "date": "2021-06-22",
+        "title": "UN Experts Call Investigations",
+        "summary": "Multiple UN Special Procedures mandate holders issue statements urging the international community to ensure accountability for human rights violations in Xinjiang, calling the camps a 'dark chapter of humanity.'",
+        "location": "New York",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["un-ohchr-2022"]
+    },
+    {
+        "id": "event-2021-uk-sanctions",
+        "date": "2021-03-22",
+        "title": "UK Sanctions Officials Over Xinjiang",
+        "summary": "The United Kingdom imposes sanctions on four Chinese officials and one entity over human rights violations in Xinjiang. This includes former Party Secretary Chen Quanguo. The UK also announces ban on Xinjiang cotton.",
+        "location": "London",
+        "impactLevel": "medium",
+        "tags": ["sanctions", "international-response", "economic"],
+        "citations": ["gov-uk-2021"]
+    },
+    {
+        "id": "event-2021-eu-sanctions",
+        "date": "2021-03-22",
+        "title": "EU Imposes First China Sanctions Since 1989",
+        "summary": "The European Union imposes sanctions on four Chinese officials and one entity over Xinjiang abuses. This marks the first EU sanctions on China since the Tiananmen Square massacre in 1989.",
+        "location": "Brussels",
+        "impactLevel": "medium",
+        "tags": ["sanctions", "international-response", "economic"],
+        "citations": ["euro-parl-2022"]
+    },
+    {
+        "id": "event-2021-cotton-ban",
+        "date": "2021-01-14",
+        "title": "U.S. Bans Xinjiang Cotton and Tomatoes",
+        "summary": "The U.S. Customs and Border Protection issues a withhold release order on cotton products and tomatoes from Xinjiang, citing forced labor. This effectively bans these products from entering the U.S. market.",
+        "location": "Washington, D.C.",
+        "impactLevel": "medium",
+        "tags": ["sanctions", "forced-labor", "economic"],
+        "citations": ["us-state-2021", "aspi-2020"]
+    },
+    {
+        "id": "event-2021-international-olympic",
+        "date": "2021-12-06",
+        "title": "Diplomatic Boycott of Beijing Olympics",
+        "summary": "The United States announces a diplomatic boycott of the 2022 Beijing Winter Olympics over human rights concerns in Xinjiang, followed by Canada, UK, Australia, and other countries. Athletes will still compete.",
+        "location": "Global",
+        "impactLevel": "medium",
+        "tags": ["international-response", "diplomatic", "sanctions"],
+        "citations": ["us-state-2021", "canada-parl-2021", "gov-uk-2021"]
+    },
+    {
+        "id": "event-2022-un-ohchr-report",
+        "date": "2022-08-31",
+        "title": "UN Human Rights Office Report Published",
+        "summary": "The UN Office of the High Commissioner for Human Rights releases its assessment after years of negotiations. The report finds 'serious human rights violations' in Xinjiang that 'may constitute international crimes, in particular crimes against humanity.'",
+        "location": "Geneva",
+        "impactLevel": "high",
+        "tags": ["international-response", "legal", "reporting"],
+        "citations": ["un-ohchr-2022"]
+    },
+    {
+        "id": "event-2022-xinjiang-police-files",
+        "date": "2022-05-24",
+        "title": "Xinjiang Police Files Investigation",
+        "summary": "The New York Times and ICIJ publish the Xinjiang Police Files, a massive leak of over 100,000 documents revealing the inner workings of the detention system. Files contain photos, speeches, and official directives.",
+        "location": "Global",
+        "impactLevel": "high",
+        "tags": ["reporting", "detention", "evidence"],
+        "citations": ["nyt-icij-2022"]
+    },
+    {
+        "id": "event-2022-france-genocide",
+        "date": "2022-01-20",
+        "title": "French National Assembly Recognizes Genocide",
+        "summary": "France's National Assembly passes a resolution recognizing the persecution of Uyghurs as genocide, calling on the French government to adopt an official position and take diplomatic action.",
+        "location": "Paris",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["ipu-2021"]
+    },
+    {
+        "id": "event-2022-belgium-genocide",
+        "date": "2022-07-07",
+        "title": "Belgium Senate Recognizes Genocide",
+        "summary": "Belgium's Senate becomes the upper house of parliament to recognize the Uyghur genocide, calling for sanctions and diplomatic action by the European Union.",
+        "location": "Brussels",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["ipu-2021"]
+    },
+    {
+        "id": "event-2022-czech-genocide",
+        "date": "2022-09-15",
+        "title": "Czech Senate Recognizes Genocide",
+        "summary": "The Czech Republic's Senate joins growing European recognition of the Uyghur genocide, calling for government action and increased pressure on China.",
+        "location": "Prague",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["ipu-2021"]
+    },
+    {
+        "id": "event-2023-ireland-genocide",
+        "date": "2023-04-19",
+        "title": "Irish Parliament Recognizes Genocide",
+        "summary": "Ireland's Dáil Éireann passes a motion recognizing China's treatment of Uyghurs as genocide, adding to growing international condemnation.",
+        "location": "Dublin",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["ipu-2021"]
+    },
+    {
+        "id": "event-2023-uk-slavery-act",
+        "date": "2023-09-14",
+        "title": "UK Strengthens Modern Slavery Act for Xinjiang",
+        "summary": "The UK government announces strengthening of the Modern Slavery Act to ensure UK companies do not profit from forced labor in Xinjiang. The measure includes financial penalties for non-compliance.",
+        "location": "London",
+        "impactLevel": "medium",
+        "tags": ["sanctions", "forced-labor", "economic", "international-response"],
+        "citations": ["gov-uk-2021", "aspi-2020"]
+    },
+    {
+        "id": "event-2023-us-uyghur-policy-act",
+        "date": "2023-12-12",
+        "title": "U.S. Strengthens Uyghur Forced Labor Prevention Act",
+        "summary": "The U.S. announces full implementation of the Uyghur Forced Labor Prevention Act, requiring companies to prove goods from Xinjiang are not made with forced labor, with presumption of forced labor.",
+        "location": "Washington, D.C.",
+        "impactLevel": "medium",
+        "tags": ["sanctions", "forced-labor", "economic", "international-response"],
+        "citations": ["us-state-2021", "aspi-2020"]
+    },
+    {
+        "id": "event-2024-un-investigation",
+        "date": "2024-03-01",
+        "title": "Renewed UN Investigation Calls",
+        "summary": "Multiple countries and human rights organizations renew calls for independent UN investigation into Xinjiang abuses, noting that despite the OHCHR report, international accountability mechanisms remain absent.",
+        "location": "Geneva",
+        "impactLevel": "medium",
+        "tags": ["international-response", "legal"],
+        "citations": ["un-ohchr-2022"]
+    },
+    {
+        "id": "event-2002-wang-lequan",
+        "date": "2002-01-01",
+        "title": "Wang Lequan's Strike Hard Campaign",
+        "summary": "Wang Lequan, Party Secretary of Xinjiang from 1994-2010, implements 'Strike Hard' campaigns targeting what authorities call 'religious extremism' and 'separatism.' Early policies foreshadow later securitization approaches.",
+        "location": "Xinjiang",
+        "impactLevel": "medium",
+        "tags": ["precursor", "security", "policy"],
+        "citations": ["hrw-2018", "shmuel-2020"]
+    },
+    {
+        "id": "event-2016-security-budget",
+        "date": "2016-03-01",
+        "title": "Massive Security Budget Increase",
+        "summary": "Xinjiang's domestic security budget increases by 90% to $11.8 billion, reflecting escalating security measures including expanded policing, surveillance, and detention infrastructure.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["precursor", "security", "policy"],
+        "citations": ["hrw-2018", "zenz-2019"]
+    },
+    {
+        "id": "event-2017-samsung-biometrics",
+        "date": "2017-06-01",
+        "title": "Mandatory Biometric Data Collection",
+        "summary": "Police in Xinjiang collect DNA samples, fingerprints, iris scans, and blood types from residents as young as 12. Samsung Electronics and other technology companies provide systems for this unprecedented biometric database.",
+        "location": "Xinjiang",
+        "impactLevel": "high",
+        "tags": ["surveillance", "technology", "policy"],
+        "citations": ["washington-post-2019", "guardian-2020"]
+    },
+    {
+        "id": "event-2021-biden-import-ban",
+        "date": "2021-12-23",
+        "title": "Biden Administration Signs Uyghur Forced Labor Warning Act",
+        "summary": "President Biden signs the Uyghur Forced Labor Prevention Act, creating a presumption that goods from Xinjiang are made with forced labor, effectively banning imports from the region unless companies prove otherwise.",
+        "location": "Washington, D.C.",
+        "impactLevel": "high",
+        "tags": ["sanctions", "forced-labor", "economic", "international-response"],
+        "citations": ["us-state-2021"]
+    }
+]
