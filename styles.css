@@ -82,7 +82,7 @@ body {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-   : padding: 0 var(--spacing-md);
+    padding: 0 var(--spacing-md);
 }
 
 /* ===================================
@@ -326,11 +326,52 @@ body {
     margin-bottom: var(--spacing-lg);
     box-shadow: 0 2px 4px var(--color-shadow);
     transition: var(--transition);
+    scroll-margin-top: 150px;
 }
 
 .event-card:hover {
     box-shadow: 0 4px 8px var(--color-shadow);
     transform: translateY(-2px);
+}
+
+/* Year Separator */
+.year-separator {
+    margin: var(--spacing-2xl)  0 var(--spacing-lg) 0;
+    border-bottom: 3px solid var(--color-accent);
+    padding-bottom: var(--spacing-sm);
+}
+
+.year-separator h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* Impact Level Badge */
+.event-impact {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-sm);
+}
+
+.impact-high {
+    background: #c53030;
+    color: white;
+}
+
+.impact-medium {
+    background: #d69e2e;
+    color: white;
+}
+
+.impact-low {
+    background: #68d391;
+    color: white;
 }
 
 .event-date {
@@ -340,6 +381,13 @@ body {
     color: var(--color-accent);
     text-transform: uppercase;
     letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-xs);
+}
+
+.event-location {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    font-style: italic;
     margin-bottom: var(--spacing-sm);
 }
 
@@ -512,6 +560,19 @@ body {
 
 .about-content {
     max-width: 800px;
+}
+
+.about-content h3 {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+}
+
+.footer-note {
+    margin-top: var(--spacing-sm);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
 }
 
 .framework-notice {

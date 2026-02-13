@@ -8,7 +8,7 @@ class EventCurator {
         this.sources = {};
         this.filteredEvents = [];
         this.activeTags = new Set();
-        
+
         this.init();
     }
 
@@ -80,7 +80,7 @@ class EventCurator {
 
             this.events = await eventsResponse.json();
             const sourcesData = await sourcesResponse.json();
-            
+
             // Create sources lookup map by ID
             this.sources = sourcesData.reduce((acc, source) => {
                 acc[source.id] = source;
@@ -89,6 +89,9 @@ class EventCurator {
 
             // Validate citations
             this.validateCitations();
+
+            // Validate events
+            this.validateEvents();
 
             // Initial render
             this.filteredEvents = [...this.events];
@@ -103,7 +106,7 @@ class EventCurator {
 
     validateCitations() {
         const missingSources = new Set();
-        
+
         this.events.forEach(event => {
             event.citations?.forEach(citationId => {
                 if (!this.sources[citationId]) {
@@ -114,9 +117,34 @@ class EventCurator {
 
         if (missingSources.size > 0) {
             console.warn(
-                'Warning: Some events reference source IDs that do not exist in sources.json:',
+                'Warning: Some events refer to source IDs that do not exist in sources.json:',
                 Array.from(missingSources).join(', ')
             );
+        }
+    }
+
+    validateEvents() {
+        const warnings = [];
+
+        this.events.forEach((event, index) => {
+            // Check required fields
+            if (!event.id) warnings.push(`Event at index ${index}: missing 'id'`);
+            if (!event.date) warnings.push(`Event ${event.id || 'at index ' + index}: missing 'date'`);
+            if (!event.title) warnings.push(`Event ${event.id || 'at index ' + index}:missing 'title'`);
+            if (!event.summary) warnings.push(`Event ${event.id || 'at index ' + index}: missing 'summary'`);
+
+            // Validate date format
+            if (event.date) {
+                const parsedDate = new Date(event.date);
+                if (isNaN(parsedDate.getTime())) {
+                    warnings.push(`Event ${event.id || 'at index ' + index}: invalid date format '${event.date}'`);
+                }
+            }
+        });
+
+        if (warnings.length > 0) {
+            console.warn('Event validation warnings:');
+            warnings.forEach(w => console.warn('  - ' + w));
         }
     }
 
@@ -157,9 +185,10 @@ class EventCurator {
 
         this.filteredEvents = this.events.filter(event => {
             // Search filter
-            const matchesSearch = !searchTerm || 
+            const matchesSearch = !searchTerm ||
                 event.title.toLowerCase().includes(searchTerm) ||
-                event.summary.toLowerCase().includes(searchTerm);
+                event.summary.toLowerCase().includes(searchTerm) ||
+                (event.location && event.location.toLowerCase().includes(searchTerm));
 
             // Tag filter
             const matchesTags = this.activeTags.size === 0 ||
@@ -207,11 +236,16 @@ class EventCurator {
         noEventsEl.classList.add('hidden');
 
         // Sort by date
-        const sortedEvents = [...this.filteredEvents].sort((a, b) => 
+        const sortedEvents = [...this.filteredEvents].sort((a, b) =>
             new Date(a.date) - new Date(b.date)
         );
 
-        container.innerHTML = sortedEvents.map(event => this.createEventCard(event)).join('');
+        // Group by year and render
+        const html = this.renderWithYearGroups(sortedEvents);
+        container.innerHTML = html;
+
+        // Handle deep linking
+        this.handleDeepLink();
 
         // Attach event listeners to citation buttons
         container.querySelectorAll('.btn-citations').forEach(btn => {
@@ -222,16 +256,70 @@ class EventCurator {
         });
     }
 
+    renderWithYearGroups(sortedEvents) {
+        let html = '';
+        let currentYear = null;
+
+        for (const event of sortedEvents) {
+            const eventYear = new Date(event.date).getFullYear();
+
+            // Add year separator when year changes
+            if (eventYear !== currentYear) {
+                html += `
+                    <div class="year-separator">
+                        <h3>${eventYear}</h3>
+                    </div>
+                `;
+                currentYear = eventYear;
+            }
+
+            html += this.createEventCard(event);
+        }
+
+        return html;
+    }
+
+    handleDeepLink() {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith('#event-')) {
+            const eventId = hash.substring(7); // Remove '#event-'
+            const eventElement = document.getElementById('event-' + eventId);
+            if (eventElement) {
+                // Small timeout to ensure scroll works after render
+                setTimeout(() => {
+                    eventElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    eventElement.style.boxShadow = '0 0 15px var(--color-accent)';
+                    setTimeout(() => {
+                        eventElement.style.boxShadow = '';
+                    }, 2000);
+                }, 100);
+            }
+        }
+    }
+
     createEventCard(event) {
         const formattedDate = this.formatDate(event.date);
         const citationCount = event.citations?.length || 0;
-        
+
+        // Impact level badge
+        let impactHTML = '';
+        if (event.impactLevel) {
+            const impactClass = `impact-${event.impactLevel.toLowerCase()}`;
+            impactHTML = `<span class="event-impact ${impactClass}">${event.impactLevel} Impact</span>`;
+        }
+
+        // Location
+        let locationHTML = '';
+        if (event.location) {
+            locationHTML = `<div class="event-location">📍 ${this.escapeHtml(event.location)}</div>`;
+        }
+
         let mediaHTML = '';
         if (event.media && event.media.length > 0) {
             mediaHTML = `
                 <div class="event-media">
                     ${event.media.map(m => `
-                        ${m.type === 'image' ? 
+                        ${m.type === 'image' ?
                             `<img src="${m.url}" alt="${m.alt || ''}" loading="lazy">` :
                             `<video controls><source src="${m.url}" type="video/mp4"></video>`
                         }
@@ -253,13 +341,15 @@ class EventCurator {
         return `
             <article class="event-card" id="event-${event.id}">
                 <time class="event-date" datetime="${event.date}">${formattedDate}</time>
+                ${locationHTML}
+                ${impactHTML}
                 <h3 class="event-title">${this.escapeHtml(event.title)}</h3>
                 <p class="event-summary">${this.escapeHtml(event.summary)}</p>
                 ${mediaHTML}
                 ${tagsHTML}
                 <div class="event-footer">
                     <span class="citation-count">${citationCount} citation${citationCount !== 1 ? 's' : ''}</span>
-                    <button class="btn-citations" data-event-id="${event.id}" 
+                    <button class="btn-citations" data-event-id="${event.id}"
                             aria-label="View citations for ${this.escapeHtml(event.title)}">
                         View Citations
                     </button>
@@ -272,11 +362,16 @@ class EventCurator {
         const container = document.getElementById('sources-container');
         const noSourcesEl = document.getElementById('no-sources');
 
-        // Collect unique source IDs from filtered events
-        const sourceIds = new Set();
+        // Count references for each source
+        const sourceRefCount = {};
         this.filteredEvents.forEach(event => {
-            event.citations?.forEach(id => sourceIds.add(id));
+            event.citations?.forEach(id => {
+                sourceRefCount[id] = (sourceRefCount[id] || 0) + 1;
+            });
         });
+
+        // Collect unique source IDs from filtered events
+        const sourceIds = new Set(Object.keys(sourceRefCount));
 
         if (sourceIds.size === 0) {
             container.innerHTML = '';
@@ -286,24 +381,43 @@ class EventCurator {
 
         noSourcesEl.classList.add('hidden');
 
-        const sourcesHTML = Array.from(sourceIds)
-            .map(id => this.sources[id])
-            .filter(source => source) // Filter out missing sources
-            .map(source => this.createSourceItem(source))
-            .join('');
+        // Sort sources by reference count (descending), then by year
+        const sortedSources = Array.from(sourceIds)
+            .map(id => ({ source: this.sources[id], refCount: sourceRefCount[id] }))
+            .filter(item => item.source) // Filter out missing sources
+            .sort((a, b) => {
+                // First by reference count (descending)
+                if (b.refCount !== a.refCount) {
+                    return b.refCount - a.refCount;
+                }
+                // Then by year (descending), then by title (alphabetical)
+                const yearA = parseInt(a.source.year) || 0;
+                const yearB = parseInt(b.source.year) || 0;
+                if (yearB !== yearA) {
+                    return yearB - yearA;
+                }
+                return a.source.title.localeCompare(b.source.title);
+            });
+
+        const sourcesHTML = sortedSources.map(item =>
+            this.createSourceItem(item.source, item.refCount)
+        ).join('');
 
         container.innerHTML = `<ul class="sources-list">${sourcesHTML}</ul>`;
     }
 
-    createSourceItem(source) {
-        const titleHTML = source.url ? 
+    createSourceItem(source, refCount = null) {
+        const titleHTML = source.url ?
             `<a href="${source.url}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(source.title)}</a>` :
             this.escapeHtml(source.title);
+
+        const refCountHTML = refCount !== null ?
+            `<span class="source-ref-count">Referenced by ${refCount} event${refCount !== 1 ? 's' : ''}</span>` : '';
 
         return `
             <li class="source-item" id="source-${source.id}">
                 <div class="source-type">${this.escapeHtml(source.type)}</div>
-                <div class="source-title">${titleHTML}</div>
+                <div class="source-title">${titleHTML}${refCountHTML}</div>
                 ${source.author ? `<div class="source-author">${this.escapeHtml(source.author)}</div>` : ''}
                 <div class="source-publisher">
                     ${source.publisher ? this.escapeHtml(source.publisher) : ''}
@@ -329,7 +443,6 @@ class EventCurator {
         const citationsHTML = event.citations.map((citationId, index) => {
             const source = this.sources[citationId];
             if (!source) {
-                return
                 return `
                     <div class="citation-item">
                         <div class="citation-number">${index + 1}.</div>
@@ -338,7 +451,7 @@ class EventCurator {
                 `;
             }
 
-            const titleHTML = source.url ? 
+            const titleHTML = source.url ?
                 `<a href="${source.url}" target="_blank" rel="noopener noreferrer">${this.escapeHtml(source.title)}</a>` :
                 this.escapeHtml(source.title);
 
@@ -405,4 +518,5 @@ class EventCurator {
 // Initialize the app when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
     new EventCurator();
+});rator();
 });
