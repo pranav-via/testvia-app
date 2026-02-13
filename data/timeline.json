@@ -1,0 +1,11 @@
+[
+    {
+        "id": "placeholder-001",
+        "date": "YYYY-MM-DD",
+        "title": "Sample Event Title",
+        "summary": "This is a placeholder event entry. Replace this with actual historical event data. Each event should include a date, title, summary, tags, and citations to supporting sources.",
+        "tags": ["placeholder", "sample"],
+        "citations": [],
+        "media": []
+    }
+]
