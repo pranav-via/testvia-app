@@ -1,0 +1,12 @@
+[
+    {
+        "id": "source-001",
+        "type": "book",
+        "title": "Sample Source Title",
+        "author": "Author Name",
+        "publisher": "Publisher Name",
+        "year": "2024",
+        "url": "",
+        "accessed": "2024-01-01"
+    }
+]
