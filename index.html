@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trip Tracker - Track your flights in real-time. Search flights, save your trips, and get live status updates.">
+    <title>Trip Tracker - Live Flight Status</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <h1>✈️ Trip Tracker</h1>
+            <p class="subtitle">Search, save, and track your flights in real-time</p>
+        </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Jump navigation">
+        <div class="container">
+            <button id="jump-btn" class="jump-toggle" aria-expanded="false" aria-controls="jump-menu">
+                Jump to Section ↓
+            </button>
+            <ul id="jump-menu" class="jump-menu hidden" role="menu">
+                <li role="none"><a href="#search-section" role="menuitem">Search</a></li>
+                <li role="none"><a href="#saved-flights-section" role="menuitem">My Flights</a></li>
+                <li role="none"><a href="#about-section" role="menuitem">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Flight Search Section -->
+    <section class="search-bar" aria-label="Flight search">
+        <div class="container">
+            <form id="flight-search-form" class="search-form">
+                <div class="search-inputs">
+                    <div class="search-field">
+                        <label for="flight-number" class="visually-hidden">Flight Number</label>
+                        <input
+                            type="text"
+                            id="flight-number"
+                            placeholder="Flight number (e.g., AA100)"
+                            pattern="[A-Za-z]{0,3}[0-9]{1,4}"
+                            aria-label="Enter flight number"
+                            required
+                        >
+                    </div>
+                    <div class="search-field">
+                        <label for="flight-date" class="visually-hidden">Flight Date (optional)</label>
+                        <input
+                            type="date"
+                            id="flight-date"
+                            aria-label="Select flight date"
+                        >
+                    </div>
+                </div>
+                <button type="submit" class="btn-search" id="btn-search">
+                    <span class="btn-text">Search</span>
+                    <span class="btn-loading" hidden>Loading...</span>
+                </button>
+            </form>
+            <div id="search-error" class="error-message hidden" role="alert"></div>
+        </div>
+    </section>
+
+    <main id="main-content" class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Search Results Section -->
+                <section id="search-section" class="results-section" aria-labelledby="results-heading">
+                    <h2 id="results-heading">Search Results</h2>
+                    <div id="results-container" class="results-container">
+                        <p class="placeholder-message">Enter a flight number to search for flights</p>
+                    </div>
+                </section>
+
+                <!-- Saved Flights Section -->
+                <aside id="saved-flights-section" class="saved-flights-panel" aria-labelledby="saved-flights-heading">
+                    <div class="saved-flights-header">
+                        <h2 id="saved-flights-heading">My Flights</h2>
+                        <span id="last-updated" class="last-updated"></span>
+                    </div>
+                    <div id="saved-flights-container" class="saved-flights-container">
+                        <p class="placeholder-message">No saved flights. Search and save flights to track them here.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about-section" class="about-section" aria-labelledby="about-heading">
+        <div class="container">
+            <h2 id="about-heading">About Trip Tracker</h2>
+            <div class="about-content">
+                <p>
+                    Trip Tracker is a simple flight tracking application that helps you monitor your flights in real-time.
+                    Search for flights by flight number, save them to your dashboard, and get live status updates.
+                </p>
+                <h3>Features</h3>
+                <ul>
+                    <li><strong>Flight Search:</strong> Search flights by number (e.g., AA100, UA265)</li>
+                    <li><strong>Save Flights:</strong> Save flights to your personal dashboard for quick access</li>
+                    <li><strong>Live Updates:</strong> Status updates every 60 seconds for saved flights</li>
+                    <li><strong>Detailed Info:</strong> View departure/arrival times, terminals, gates, and aircraft info</li>
+                    <li><strong>Status Badges:</strong> See at a glance if flights are on time, delayed, or cancelled</li>
+                </ul>
+                <h3>Status Codes</h3>
+                <div class="status-legend">
+                    <span class="status-badge status-ontime">On Time</span>
+                    <span class="status-badge status-delayed">Delayed</span>
+                    <span class="status-badge status-landed">Landed</span>
+                    <span class="status-badge status-enroute">En Route</span>
+                    <span class="status-badge status-cancelled">Cancelled</span>
+                    <span class="status-badge status-scheduled">Scheduled</span>
+                </div>
+                <p class="note">
+                    <strong>Note:</strong> This app uses mock data for demonstration. For production use,
+                    configure a flight data API (see config.example.js).
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flight Details Modal -->
+    <dialog id="flight-modal" class="flight-modal" aria-labelledby="modal-title">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="modal-title">Flight Details</h3>
+                <button id="close-modal" class="btn-close" aria-label="Close modal">×</button>
+            </header>
+            <div id="modal-body" class="modal-body">
+                <!-- Flight details will be populated dynamically -->
+            </div>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 Trip Tracker. Track your flights with ease.</p>
+            <p class="footer-note">Flight data is for demonstration purposes. Always verify with official sources.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
