@@ -1,0 +1,251 @@
+[
+    {
+        "flightId": "AA100-2024-01-15",
+        "flightNumber": "AA100",
+        "airline": "American Airlines",
+        "airlineCode": "AA",
+        "origin": {
+            "code": "JFK",
+            "city": "New York",
+            "country": "United States",
+            "airport": "John F. Kennedy International"
+        },
+        "destination": {
+            "code": "LAX",
+            "city": "Los Angeles",
+            "country": "United States",
+            "airport": "Los Angeles International"
+        },
+        "scheduledDeparture": "2024-01-15T10:05:00-05:00",
+        "scheduledArrival": "2024-01-15T13:25:00-08:00",
+        "estimatedDeparture": "2024-01-15T10:15:00-05:00",
+        "estimatedArrival": "2024-01-15T13:35:00-08:00",
+        "actualDeparture": null,
+        "actualArrival": null,
+        "status": "enroute",
+        "terminal": {
+            "departure": "8",
+            "arrival": "4"
+        },
+        "gate": {
+            "departure": "B22",
+            "arrival": "B45"
+        },
+        "baggage": "B45",
+        "aircraft": {
+            "type": "Boeing 777-300ER",
+            "registration": "N728AN"
+        },
+        "position": {
+            "latitude": 38.8977,
+            "longitude": -97.8395,
+            "altitude": 35000,
+            "heading": 270
+        }
+    },
+    {
+        "flightId": "UA265-2024-01-15",
+        "flightNumber": "UA265",
+        "airline": "United Airlines",
+        "airlineCode": "UA",
+        "origin": {
+            "code": "SFO",
+            "city": "San Francisco",
+            "country": "United States",
+            "airport": "San Francisco International"
+        },
+        "destination": {
+            "code": "ORD",
+            "city": "Chicago",
+            "country": "United States",
+            "airport": "O'Hare International"
+        },
+        "scheduledDeparture": "2024-01-15T08:30:00-08:00",
+        "scheduledArrival": "2024-01-15T14:45:00-06:00",
+        "estimatedDeparture": "2024-01-15T08:35:00-08:00",
+        "estimatedArrival": "2024-01-15T14:55:00-06:00",
+        "actualDeparture": "2024-01-15T08:35:00-08:00",
+        "actualArrival": null,
+        "status": "enroute",
+        "terminal": {
+            "departure": "3",
+            "arrival": "1"
+        },
+        "gate": {
+            "departure": "F12",
+            "arrival": "C7"
+        },
+        "baggage": "C7",
+        "aircraft": {
+            "type": "Airbus A320",
+            "registration": "N847UA"
+        },
+        "position": {
+            "latitude": 41.8781,
+            "longitude": -101.2534,
+            "altitude": 36000,
+            "heading": 75
+        }
+    },
+    {
+        "flightId": "DL1234-2024-01-15",
+        "flightNumber": "DL1234",
+        "airline": "Delta Air Lines",
+        "airlineCode": "DL",
+        "origin": {
+            "code": "ATL",
+            "city": "Atlanta",
+            "country": "United States",
+            "airport": "Hartsfield-Jackson Atlanta International"
+        },
+        "destination": {
+            "code": "MIA",
+            "city": "Miami",
+            "country": "United States",
+            "airport": "Miami International"
+        },
+        "scheduledDeparture": "2024-01-15T14:00:00-05:00",
+        "scheduledArrival": "2024-01-15T15:45:00-05:00",
+        "estimatedDeparture": "2024-01-15T14:00:00-05:00",
+        "estimatedArrival": "2024-01-15T15:45:00-05:00",
+        "actualDeparture": null,
+        "actualArrival": null,
+        "status": "scheduled",
+        "terminal": {
+            "departure": "S",
+            "arrival": "N"
+        },
+        "gate": {
+            "departure": "T12",
+            "arrival": "D4"
+        },
+        "baggage": "D4",
+        "aircraft": {
+            "type": "Boeing 737-900ER",
+            "registration": "N851DN"
+        },
+        "position": null
+    },
+    {
+        "flightId": "SW2007-2024-01-15",
+        "flightNumber": "SW2007",
+        "airline": "Southwest Airlines",
+        "airlineCode": "WN",
+        "origin": {
+            "code": "DEN",
+            "city": "Denver",
+            "country": "United States",
+            "airport": "Denver International"
+        },
+        "destination": {
+            "code": "PHX",
+            "city": "Phoenix",
+            "country": "United States",
+            "airport": "Phoenix Sky Harbor International"
+        },
+        "scheduledDeparture": "2024-01-15T11:30:00-07:00",
+        "scheduledArrival": "2024-01-15T12:45:00-07:00",
+        "estimatedDeparture": "2024-01-15T12:15:00-07:00",
+        "estimatedArrival": "2024-01-15T13:30:00-07:00",
+        "actualDeparture": null,
+        "actualArrival": null,
+        "status": "delayed",
+        "terminal": {
+            "departure": "C",
+            "arrival": "4"
+        },
+        "gate": {
+            "departure": "C45",
+            "arrival": "B12"
+        },
+        "baggage": "B12",
+        "aircraft": {
+            "type": "Boeing 737 MAX 8",
+            "registration": "N8728Q"
+        },
+        "position": null
+    },
+    {
+        "flightId": "BA178-2024-01-15",
+        "flightNumber": "BA178",
+        "airline": "British Airways",
+        "airlineCode": "BA",
+        "origin": {
+            "code": "LHR",
+            "city": "London",
+            "country": "United Kingdom",
+            "airport": "London Heathrow"
+        },
+        "destination": {
+            "code": "JFK",
+            "city": "New York",
+            "country": "United States",
+            "airport": "John F. Kennedy International"
+        },
+        "scheduledDeparture": "2024-01-15T16:30:00+00:00",
+        "scheduledArrival": "2024-01-15T19:15:00-05:00",
+        "estimatedDeparture": "2024-01-15T16:30:00+00:00",
+        "estimatedArrival": "2024-01-15T19:15:00-05:00",
+        "actualDeparture": "2024-01-15T16:35:00+00:00",
+        "actualArrival": null,
+        "status": "enroute",
+        "terminal": {
+            "departure": "5",
+            "arrival": "7"
+        },
+        "gate": {
+            "departure": "A10",
+            "arrival": "1"
+        },
+        "baggage": "1",
+        "aircraft": {
+            "type": "Airbus A380-800",
+            "registration": "G-XLEE"
+        },
+        "position": {
+            "latitude": 51.5074,
+            "longitude": -45.0,
+            "altitude": 38000,
+            "heading": 250
+        }
+    },
+    {
+        "flightId": "FJ810-2024-01-15",
+        "flightNumber": "FJ810",
+        "airline": "Fiji Airways",
+        "airlineCode": "FJ",
+        "origin": {
+            "code": "NAN",
+            "city": "Nadi",
+            "country": "Fiji",
+            "airport": "Nadi International"
+        },
+        "destination": {
+            "code": "SYD",
+            "city": "Sydney",
+            "country": "Australia",
+            "airport": "Sydney Kingsford Smith"
+        },
+        "scheduledDeparture": "2024-01-15T07:00:00+12:00",
+        "scheduledArrival": "2024-01-15T10:30:00+11:00",
+        "estimatedDeparture": null,
+        "estimatedArrival": null,
+        "actualDeparture": "2024-01-15T07:00:00+12:00",
+        "actualArrival": "2024-01-15T10:30:00+11:00",
+        "status": "landed",
+        "terminal": {
+            "departure": "International",
+            "arrival": "T1"
+        },
+        "gate": {
+            "departure": "3",
+            "arrival": "A12"
+        },
+        "baggage": "A12",
+        "aircraft": {
+            "type": "Boeing 737 MAX 8",
+            "registration": "DQ-FJD"
+        },
+        "position": null
+    }
+]

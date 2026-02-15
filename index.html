@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A sourced filterable timeline of the Uighur genocide and human rights crisis in Xinjiang, China. Documenting key events from 2009 to present with citations to authoritative sources.">
-    <title>Uighur Genocide Timeline - Xinjiang Human Rights Crisis</title>
+    <meta name="description" content="Trip Tracker - Track your flights in real-time. Search flights, save your trips, and get live status updates.">
+    <title>Trip Tracker - Live Flight Status</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to timeline</a>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <header class="site-header">
         <div class="container header-content">
-            <h1>Uighur Genocide Timeline</h1>
-            <p class="subtitle">A sourced timeline documenting the human rights crisis in Xinjiang, China</p>
+            <h1>✈️ Trip Tracker</h1>
+            <p class="subtitle">Search, save, and track your flights in real-time</p>
         </div>
     </header>
 
@@ -23,60 +23,67 @@
                 Jump to Section ↓
             </button>
             <ul id="jump-menu" class="jump-menu hidden" role="menu">
-                <li role="none"><a href="#timeline-section" role="menuitem">Timeline</a></li>
-                <li role="none"><a href="#sources-section" role="menuitem">Sources</a></li>
+                <li role="none"><a href="#search-section" role="menuitem">Search</a></li>
+                <li role="none"><a href="#saved-flights-section" role="menuitem">My Flights</a></li>
                 <li role="none"><a href="#about-section" role="menuitem">About</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Filter Bar -->
-    <section class="filter-bar" aria-label="Content filters">
+    <!-- Flight Search Section -->
+    <section class="search-bar" aria-label="Flight search">
         <div class="container">
-            <div class="filter-controls">
-                <div class="search-box">
-                    <label for="search-input" class="visually-hidden">Search events</label>
-                    <input
-                        type="text"
-                        id="search-input"
-                        placeholder="Search events..."
-                        aria-label="Search events by title or summary"
-                    >
+            <form id="flight-search-form" class="search-form">
+                <div class="search-inputs">
+                    <div class="search-field">
+                        <label for="flight-number" class="visually-hidden">Flight Number</label>
+                        <input
+                            type="text"
+                            id="flight-number"
+                            placeholder="Flight number (e.g., AA100)"
+                            pattern="[A-Za-z]{0,3}[0-9]{1,4}"
+                            aria-label="Enter flight number"
+                            required
+                        >
+                    </div>
+                    <div class="search-field">
+                        <label for="flight-date" class="visually-hidden">Flight Date (optional)</label>
+                        <input
+                            type="date"
+                            id="flight-date"
+                            aria-label="Select flight date"
+                        >
+                    </div>
                 </div>
-                <div class="tag-filter" id="tag-filters" role="group" aria-label="Filter by tags">
-                    <!-- Tags will be populated dynamically -->
-                </div>
-                <div class="date-range">
-                    <label for="date-start" class="visually-hidden">Start date</label>
-                    <input type="date" id="date-start" aria-label="Filter events from this date">
-                    <span class="date-separator">to</span>
-                    <label for="date-end" class="visually-hidden">End date</label>
-                    <input type="date" id="date-end" aria-label="Filter events until this date">
-                </div>
-                <button id="reset-filters" class="btn-reset">Reset Filters</button>
-            </div>
+                <button type="submit" class="btn-search" id="btn-search">
+                    <span class="btn-text">Search</span>
+                    <span class="btn-loading" hidden>Loading...</span>
+                </button>
+            </form>
+            <div id="search-error" class="error-message hidden" role="alert"></div>
         </div>
     </section>
 
     <main id="main-content" class="main-content">
         <div class="container">
             <div class="content-grid">
-                <!-- Timeline Section -->
-                <section id="timeline-section" class="timeline-section" aria-labelledby="timeline-heading">
-                    <h2 id="timeline-heading">Timeline</h2>
-                    <div id="timeline-container" class="timeline-container">
-                        <p class="loading-message">Loading events...</p>
+                <!-- Search Results Section -->
+                <section id="search-section" class="results-section" aria-labelledby="results-heading">
+                    <h2 id="results-heading">Search Results</h2>
+                    <div id="results-container" class="results-container">
+                        <p class="placeholder-message">Enter a flight number to search for flights</p>
                     </div>
-                    <p id="no-events" class="no-results hidden">No events match your filters.</p>
                 </section>
 
-                <!-- Sources Panel -->
-                <aside id="sources-section" class="sources-panel" aria-labelledby="sources-heading">
-                    <h2 id="sources-heading">Sources</h2>
-                    <div id="sources-container" class="sources-container">
-                        <p class="loading-message">Loading sources...</p>
+                <!-- Saved Flights Section -->
+                <aside id="saved-flights-section" class="saved-flights-panel" aria-labelledby="saved-flights-heading">
+                    <div class="saved-flights-header">
+                        <h2 id="saved-flights-heading">My Flights</h2>
+                        <span id="last-updated" class="last-updated"></span>
                     </div>
-                    <p id="no-sources" class="no-results hidden">No sources referenced by displayed events.</p>
+                    <div id="saved-flights-container" class="saved-flights-container">
+                        <p class="placeholder-message">No saved flights. Search and save flights to track them here.</p>
+                    </div>
                 </aside>
             </div>
         </div>
@@ -85,76 +92,58 @@
     <!-- About Section -->
     <section id="about-section" class="about-section" aria-labelledby="about-heading">
         <div class="container">
-            <h2 id="about-heading">About This Timeline</h2>
+            <h2 id="about-heading">About Trip Tracker</h2>
             <div class="about-content">
-                <p class="framework-notice">
-                    <strong>Important Notice:</strong> This timeline documents events related to the human rights
-                    situation of Uyghurs and other predominantly Muslim minority populations in Xinjiang, China.
-                    Different institutions characterize these events differently — some use terms such as "genocide,"
-                    "crimes against humanity," or "cultural persecution" while others describe them as anti-terrorism
-                    and counter-extremism measures.
-                </p>
                 <p>
-                    This timeline compiles documented events from 2009 to the present, including:
+                    Trip Tracker is a simple flight tracking application that helps you monitor your flights in real-time.
+                    Search for flights by flight number, save them to your dashboard, and get live status updates.
                 </p>
+                <h3>Features</h3>
                 <ul>
-                    <li>Policy changes and security initiatives</li>
-                    <li>Detention and mass internment programs</li>
-                    <li>Surveillance expansion and technological control measures</li>
-                    <li>Family separation, cultural suppression, and religious restrictions</li>
-                    <li>Forced labor programs and economic policies</li>
-                    <li>International responses, sanctions, and legal determinations</li>
-                    <li>Reporting and investigative findings</li>
+                    <li><strong>Flight Search:</strong> Search flights by number (e.g., AA100, UA265)</li>
+                    <li><strong>Save Flights:</strong> Save flights to your personal dashboard for quick access</li>
+                    <li><strong>Live Updates:</strong> Status updates every 60 seconds for saved flights</li>
+                    <li><strong>Detailed Info:</strong> View departure/arrival times, terminals, gates, and aircraft info</li>
+                    <li><strong>Status Badges:</strong> See at a glance if flights are on time, delayed, or cancelled</li>
                 </ul>
-                <h3>Sourcing Standards</h3>
-                <p>
-                    This timeline prioritizes primary and secondary sources that meet established journalistic,
-                    academic, and documentary standards. Sources include:
-                </p>
-                <ul>
-                    <li>Human rights organizations (Human Rights Watch, Amnesty International, etc.)</li>
-                    <li>United Nations and other intergovernmental bodies</li>
-                    <li>Major news organizations' investigative reporting</li>
-                    <li>Academic research from peer-reviewed journals and university presses</li>
-                    <li>Government documents and official statements</li>
-                </ul>
-                <p>
-                    Each event includes citations to supporting sources. All web sources include dates accessed.
-                    Users are strongly encouraged to review original sources directly.
-                </p>
-                <p class="disclaimer">
-                    <strong>Disclaimer:</strong> This timeline is an ongoing research project and may not be
-                    comprehensive. New information continues to emerge. The timeline attempts to present a
-                    factual, sourced record. Claims are attributed to their sources. Readers should verify
-                    information and consult multiple perspectives.
-                </p>
-                <p class="disclaimer">
-                    <strong>Last Updated:</strong> January 2024
+                <h3>Status Codes</h3>
+                <div class="status-legend">
+                    <span class="status-badge status-ontime">On Time</span>
+                    <span class="status-badge status-delayed">Delayed</span>
+                    <span class="status-badge status-landed">Landed</span>
+                    <span class="status-badge status-enroute">En Route</span>
+                    <span class="status-badge status-cancelled">Cancelled</span>
+                    <span class="status-badge status-scheduled">Scheduled</span>
+                </div>
+                <p class="note">
+                    <strong>Note:</strong> This app uses mock data for demonstration. For production use,
+                    configure a flight data API (see config.example.js).
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- Citation Modal -->
-    <dialog id="citation-modal" class="citation-modal" aria-labelledby="modal-title">
+    <!-- Flight Details Modal -->
+    <dialog id="flight-modal" class="flight-modal" aria-labelledby="modal-title">
         <div class="modal-content">
             <header class="modal-header">
-                <h3 id="modal-title">Citations</h3>
+                <h3 id="modal-title">Flight Details</h3>
                 <button id="close-modal" class="btn-close" aria-label="Close modal">×</button>
             </header>
             <div id="modal-body" class="modal-body">
-                <!-- Citations will be populated dynamically -->
+                <!-- Flight details will be populated dynamically -->
             </div>
         </div>
     </dialog>
 
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2024 Uighur Genocide Timeline. Educational and informational use only.</p>
-            <p class="footer-note">This website is maintained for historical education and human rights documentation purposes.</p>
+            <p>&copy; 2024 Trip Tracker. Track your flights with ease.</p>
+            <p class="footer-note">Flight data is for demonstration purposes. Always verify with official sources.</p>
         </div>
     </footer>
 
+    <script src="config.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
