@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settlers of Catan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏰 Settlers of Catan</h1>
+            <p class="subtitle">Full Base Game - Web Edition</p>
+        </header>
+
+        <!-- Game Setup Section -->
+        <section id="setup-section">
+            <div class="card">
+                <h2>Start New Game</h2>
+                <div class="player-setup">
+                    <div class="player-input" id="player-0">
+                        <label>Player 1:</label>
+                        <input type="text" placeholder="Name" class="player-name" value="Red Player">
+                        <select class="player-color">
+                            <option value="red" selected>Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="orange">Orange</option>
+                        </select>
+                    </div>
+                    <div class="player-input" id="player-1">
+                        <label>Player 2:</label>
+                        <input type="text" placeholder="Name" class="player-name" value="Blue Player">
+                        <select class="player-color">
+                            <option value="red">Red</option>
+                            <option value="blue" selected>Blue</option>
+                            <option value="green">Green</option>
+                            <option value="orange">Orange</option>
+                        </select>
+                    </div>
+                    <div class="player-input" id="player-2">
+                        <label>Player 3:</label>
+                        <input type="text" placeholder="Name" class="player-name" value="Green Player">
+                        <select class="player-color">
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green" selected>Green</option>
+                            <option value="orange">Orange</option>
+                        </select>
+                    </div>
+                    <div class="player-input" id="player-3" style="display: none;">
+                        <label>Player 4:</label>
+                        <input type="text" placeholder="Name" class="player-name" value="Orange Player">
+                        <select class="player-color">
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="orange" selected>Orange</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="setup-controls">
+                    <button id="toggle-player-4" class="secondary-btn">Add 4th Player</button>
+                    <div>
+                        <label for="seed-input">Seed (optional):</label>
+                        <input type="number" id="seed-input" placeholder="Random seed">
+                    </div>
+                    <button id="start-game" class="primary-btn">Start Game</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Section -->
+        <section id="game-section" style="display: none;">
+            <div class="game-header">
+                <div class="turn-info">
+                    <h3>Phase: <span id="phase-display">Setup</span></h3>
+                    <p>Current Turn: <strong id="current-player-display">-</strong></p>
+                </div>
+                <div class="game-id">
+                    <small>Game ID: <span id="game-id-display">-</span></small>
+                </div>
+            </div>
+
+            <div class="game-area">
+                <!-- Board Panel -->
+                <div class="board-panel">
+                    <h3>Board</h3>
+                    <div id="board-view" class="board-view">
+                        <div class="loading">Loading board...</div>
+                    </div>
+
+                    <!-- Robber Info -->
+                    <div class="robber-info" id="robber-info">
+                        <h4>🏴‍☠️ Robber</h4>
+                        <p>Location: <span id="robber-location">-</span></p>
+                    </div>
+                </div>
+
+                <!-- Players Panel -->
+                <div class="players-panel">
+                    <h3>Players</h3>
+                    <div id="players-list">
+                        <!-- Players will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Panel -->
+            <div class="action-panel">
+                <h3>Available Actions</h3>
+                <div id="action-buttons">
+                    <button id="btn-roll" class="action-btn">🎲 Roll Dice</button>
+                    <button id="btn-end-turn" class="action-btn end-turn">End Turn</button>
+                </div>
+
+                <!-- Build Actions -->
+                <div class="build-actions" id="build-actions">
+                    <h4>Build</h4>
+                    <div class="build-grid">
+                        <button class="build-btn" data-piece="road">
+                            <span>🛤️</span> Road
+                            <small>Wood + Brick</small>
+                        </button>
+                        <button class="build-btn" data-piece="settlement">
+                            <span>🏠</span> Settlement
+                            <small>W+B+S+W</small>
+                        </button>
+                        <button class="build-btn" data-piece="city">
+                            <span>🏰</span> City
+                            <small>Wheat(2) + Ore(3)</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Trade Actions -->
+                <div class="trade-actions" id="trade-actions">
+                    <h4>Trade with Bank</h4>
+                    <div class="trade-form">
+                        <select id="trade-give" class="trade-select">
+                            <option value="Wood">Give: Wood</option>
+                            <option value="Brick">Give: Brick</option>
+                            <option value="Sheep">Give: Sheep</option>
+                            <option value="Wheat">Give: Wheat</option>
+                            <option value="Ore">Give: Ore</option>
+                        </select>
+                        <select id="trade-get" class="trade-select">
+                            <option value="Wood">Get: Wood</option>
+                            <option value="Brick">Get: Brick</option>
+                            <option value="Sheep">Get: Sheep</option>
+                            <option value="Wheat">Get: Wheat</option>
+                            <option value="Ore">Get: Ore</option>
+                        </select>
+                        <button id="btn-trade" class="action-btn">Trade 4:1</button>
+                    </div>
+                </div>
+
+                <!-- Dev Cards -->
+                <div class="dev-actions" id="dev-actions">
+                    <h4>Development Cards (<span id="dev-cards-count">0</span>)</h4>
+                    <button id="btn-buy-dev" class="action-btn">Buy (Sheep + Wheat + Ore)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message Log -->
+        <div class="message-log" id="message-log">
+            <h4>Game Log</h4>
+            <div id="log-messages"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
