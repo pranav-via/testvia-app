@@ -39,11 +39,24 @@ cd <project-name>
 [installation command, e.g., npm install, pip install -r requirements.txt]
 ```
 
+> For more detailed setup instructions, see [docs/GETTING_STARTED_DETAILED.md](docs/GETTING_STARTED_DETAILED.md)
+
 ### Running the Project
 
 ```bash
 # Run the application
 [run command, e.g., npm start, python main.py, go run main.go]
+```
+
+### Using Docker (Optional)
+
+```bash
+# Build and run with Docker
+docker-compose up --build
+
+# Or run the container manually
+docker build -t <project-name> .
+docker run -p 3000:3000 <project-name>
 ```
 
 ### Testing
@@ -60,19 +73,30 @@ cd <project-name>
 
 ```
 .
-├── README.md              # This file - project overview and quickstart
-├── docs/                  # Additional documentation (if any)
-├── scripts/               # Utility scripts including repo_summary.sh
-├── src/                   # Source code (to be added)
-└── tests/                 # Test files (to be added)
+├── README.md                      # This file - project overview and quickstart
+├── CONTRIBUTING.md                # Contribution guidelines
+├── LICENSE                        # MIT License
+├── CHANGELOG.md                   # Changelog of changes
+├── .gitignore                     # Git ignore rules
+├── Dockerfile                     # Docker configuration (placeholder)
+├── docker-compose.yml             # Docker Compose configuration (placeholder)
+├── docs/                          # Additional documentation
+│   └── GETTING_STARTED_DETAILED.md # Detailed setup guide
+├── scripts/                       # Utility scripts
+│   └── repo_summary.sh            # Repo summary generator
+├── src/                           # Source code directory
+└── tests/                         # Test files directory
 ```
 
 ### Directory Overview
 
-- **`scripts/`**: Contains utility scripts. Run `./scripts/repo_summary.sh` to generate a repo summary report.
-- **`src/`**: Main application source code (structure to be defined based on your tech stack).
-- **`tests/`**: Test suites and test utilities.
-- **`docs/`**: Additional documentation beyond this README.
+- **`README.md`**: High-level project overview and quickstart guide
+- **`docs/GETTING_STARTED_DETAILED.md`**: More detailed setup and development instructions
+- **`scripts/repo_summary.sh`**: Automated script showing languages, entrypoints, and structure
+- **`src/`**: Main application source code (structure to be defined based on your tech stack)
+- **`tests/`**: Test suites and test utilities
+- **`.github/`**: GitHub templates for PRs and documentation issues
+- **`Dockerfile** & `docker-compose.yml`**: Container configuration (customize as needed)
 
 ## Repo Overview Checklist
 
@@ -98,13 +122,13 @@ Contributions are welcome! Please read our contributing guidelines before submit
 
 ## License
 
-This project is licensed under the [License Name] - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Support
 
 - **Issues**: [Issue tracker URL]
 - **Discussions**: [Discussions URL] (if applicable)
-- **Documentation**: [Documentation URL] (if applicable)
+- **Detailed Guide**: See [docs/GETTING_STARTED_DETAILED.md](docs/GETTING_STARTED_DETAILED.md)
 
 ---
 
