@@ -1,0 +1,62 @@
+name: Repo Documentation / Overview Issue
+description: Use this template to report missing or outdated repo documentation
+title: "[DOCS] "
+labels: documentation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve this repository's documentation! Please provide details about what's missing or outdated.
+
+  - type: dropdown
+    id: doc-type
+    attributes:
+      label: What type of documentation issue is this?
+      description: Select the option that best describes the issue
+      options:
+        - Missing or outdated README.md
+        - Missing getting started instructions
+        - Outdated installation/running commands
+        - Missing repository structure overview
+        - Missing contribution guidelines
+        - Outdated feature list or description
+        - Other documentation issue
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's the problem?
+      description: Describe what documentation is missing or incorrect
+      placeholder: |
+        The README says to run `npm start` but the actual command is `node server.js`
+        OR
+        There's no information about how to deploy this to production
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement (optional)
+      description: If you have a suggestion for how to fix it, describe it here
+      placeholder: |
+        Add a "Deployment" section with instructions for deploying to AWS/Docker/etc.
+        OR
+        Update the installation command to reflect the actual command
+
+  - type: checkboxes
+    id: willing-to-help
+    attributes:
+      label: Would you be willing to submit a PR?
+      description: We'd love your help! If you're willing to create a PR with documentation updates, check this box.
+      options:
+        - label: Yes, I can submit a PR to help fix this
+          required: false
+
+  - type: textarea
+    id: additional-info
+    attributes:
+      label: Additional context (optional)
+      description: Any other relevant information about the documentation issue
