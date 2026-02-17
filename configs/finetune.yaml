@@ -1,0 +1,114 @@
+# Configuration for Edge-of-Stability Analysis during LLM Fine-tuning
+
+# Model and Data
+model:
+  name: "gpt2"  # Small model for efficient Hessian computation
+  gradient_checkpointing: false
+  trust_remote_code: false
+
+dataset:
+  name: "wikitext"
+  config: "wikitext-2-raw-v1"
+  split: "train"
+  max_length: 128
+  preprocessing_num_workers: 4
+
+# Training hyperparameters
+training:
+  max_steps: 1000
+  batch_size: 4
+  gradient_accumulation_steps: 1
+  eval_every_n_steps: 50
+  log_every_n_steps: 10
+  save_every_n_steps: 500
+  output_dir: "./outputs"
+  
+  # Random seed for reproducibility
+  seed: 42
+  deterministic: false
+
+# Adam/AdamW optimizer settings
+optimizer:
+  name: "adamw"
+  lr: 5.0e-5
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  weight_decay: 0.01
+
+# Learning rate scheduler
+scheduler:
+  name: "constant"  # Options: constant, linear, cosine
+  warmup_steps: 100
+  warmup_ratio: 0.1
+
+# Hessian/Sharpness computation settings
+sharpness:
+  enabled: true
+  compute_every_n_steps: 50  # Compute Hessian every N steps
+  
+  # Hutchinson trace estimation
+  method: "hutchinson"  # Options: hutchinson, power, lanczos
+  hutchinson:
+    num_samples: 20  # Number of Rademacher vectors
+    block_size: 1000  # Number of parameters per block (0 = all at once)
+  
+  # Power iteration alternative (for lambda_max estimation)
+  power_max_iters: 20
+  power_tol: 1.0e-5
+  
+  # Lanczos alternative (more accurate spectrum)
+  lanczos_iters: 15
+  lanczos_krylov_dim: 10
+  
+  # Parameter subset selection
+  param_subset: "all"  # Options: all, last_layer, lora_only, embed_only
+  
+  # Computational settings
+  use_fp32: true  # Force fp32 for numerical stability
+  microbatch_size: 2  # Use smaller batch for Hessian computation
+  enable_grad_checkpointing: false
+  
+  # Convergence diagnostics
+  log_residual: true
+  check_nan: true
+
+# Edge-of-Stability metrics
+eos:
+  enabled: true
+  # Thresholds for edge-of-stability detection
+  sharpness_lr_ratio_threshold: 2.0  # lr * lambda_max > threshold indicates instability
+  sharpness_spike_threshold: 2.0  # Relative spike in sharpness
+  loss_increase_threshold: 0.1  # Relative loss increase
+  grad_norm_spike_threshold: 2.0  # Relative gradient norm spike
+
+# Logging configuration
+logging:
+  console:
+    enabled: true
+    level: "INFO"
+  
+  file:
+    enabled: true
+    format: "jsonl"  # Options: jsonl, csv
+    path: "./outputs/metrics.jsonl"
+  
+  tensorboard:
+    enabled: true
+    log_dir: "./logs/tensorboard"
+  
+  wandb:
+    enabled: false
+    project: "eos-adam-llm"
+    entity: null
+    name: null
+    tags: ["eos", "adam", "sharpness"]
+
+# PyTorch Lightning trainer settings
+trainer:
+  max_epochs: -1  # Use max_steps instead
+  accelerator: "auto"  # auto, cpu, gpu, tpu
+  precision: "32"  # 32, 16, bf16
+  devices: 1
+  accumulate_grad_batches: 1
+  callbacks: []
+  enable_progress_bar: true

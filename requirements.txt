@@ -1,0 +1,23 @@
+# Core ML Framework
+torch>=2.0.0
+pytorch-lightning>=2.0.0
+transformers>=4.30.0
+datasets>=2.14.0
+accelerate>=0.21.0
+
+# Hessian computation utilities
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Logging and utilities
+tqdm>=4.65.0
+PyYAML>=6.0
+pandas>=2.0.0
+tensorboard>=2.13.0
+
+# Optional: Weights & Biases for experiment tracking
+wandb>=0.15.0
+
+# Optional: LoRA support for parameter-efficient fine-tuning
+peft>=0.6.0
+bitsandbytes>=0.41.0
