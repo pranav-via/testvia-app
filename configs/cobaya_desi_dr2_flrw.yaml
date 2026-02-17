@@ -1,0 +1,138 @@
+# Cobaya configuration for DESI DR2 BAO + FLRW with metric fluctuations
+# This configuration uses Hamiltonian MC-like sampling and supports parametric
+# metric fluctuation extensions to standard FLRW cosmology.
+
+# Output settings
+output: outputs/cosmology/desi_dr2_flrw
+force: true
+resume: false
+
+# Theory code - CAMB recommended for speed
+theory:
+  camb:
+    extra_args:
+      bbt_accuracy_boost: 1.0
+      lens_potential_accuracy_boost: 1.0
+      l_max: 2500
+      nonlin: 'halofit'
+      derived_parameters:
+        - rs_drag
+
+# Likelihoods
+likelihood:
+  # DESI DR2 BAO likelihood (single tracer - LRG)
+  desi_dr2_bao.DesiDR2BAO:
+    data_dir: ~/.cache/desi_dr2  # Will be overridden by --mock flag
+    use_mock: false  # Set to true for testing without real data
+    enable_metric_fluctuations: true  # Enable fluctuation parameters
+    power_dm: 0  # Distance fluctuation power (0=const, 1=linear in z)
+    power_dh: 0  # Hubble fluctuation power (0=const, 1=linear in z)
+
+# Parameters
+params:
+  # Standard cosmology parameters
+  omegabh2:
+    prior: {min: 0.005, max: 0.1}
+    ref: {dist: norm, loc: 0.0224, scale: 0.0001}
+    latex: \Omega_b h^2
+    proposal: 0.0001
+
+  omegach2:
+    prior: {min: 0.001, max: 0.99}
+    ref: {dist: norm, loc: 0.12, scale: 0.001}
+    latex: \Omega_c h^2
+    proposal: 0.001
+
+  theta_MC_100:
+    prior: {min: 0.5, max: 10}
+    ref: {dist: norm, loc: 1.041, scale: 0.0004}
+    latex: 100\theta_{\mathrm{MC}}
+    proposal: 0.0002
+    drop: true  # Derived from this, not needed as parameter
+
+  H0:
+    prior: {min: 20, max: 100}
+    ref: {dist: norm, loc: 67.4, scale: 0.5}
+    latex: H_0\,[\mathrm{km\,s^{-1}\,Mpc^{-1}}]
+    proposal: 0.5
+
+  As:
+    prior: {min: 0.5e-9, max: 5.0e-9}
+    ref: {dist: log, loc: np.log(2.1e-9), scale: 0.001}
+    latex: A_s
+    proposal: 0.1e-9
+
+  ns:
+    prior: {min: 0.8, max: 1.2}
+    ref: {dist: norm, loc: 0.965, scale: 0.004}
+    latex: n_s
+    proposal: 0.01
+
+  # Metric fluctuation parameters (phenomenological extensions)
+  # epsilon_dm: Amplitude of D_M modulation
+  epsilon_dm:
+    prior: {min: -0.2, max: 0.2}
+    ref: {dist: norm, loc: 0.0, scale: 0.05}
+    latex: \epsilon_{D_M}
+    proposal: 0.01
+    # Uncomment to disable fluctuation parameters for FLRW-only analysis
+    # value: 0.0
+
+  # epsilon_dh: Amplitude of Hubble distance modulation
+  epsilon_dh:
+    prior: {min: -0.2, max: 0.2}
+    ref: {dist: norm, loc: 0.0, scale: 0.05}
+    latex: \epsilon_{H}
+    proposal: 0.01
+    # Uncomment to disable fluctuation parameters for FLRW-only analysis
+    # value: 0.0
+
+# Optional: redshift-dependent fluctuations (comment out for constant fluctuations)
+#  alpha_dm:
+#    prior: {min: -1.0, max: 1.0}
+#    ref: {dist: norm, loc: 0.0, scale: 0.1}
+#    latex: \alpha_{D_M}
+#    proposal: 0.05
+#
+#  alpha_dh:
+#    prior: {min: -1.0, max: 1.0}
+#    ref: {dist: norm, loc: 0.0, scale: 0.1}
+#    latex: \alpha_{H}
+#    proposal: 0.05
+
+# Sampler settings - Hamiltonian MC-like configuration
+sampler:
+  mcmc:
+    # Burn-in settings
+    burn_in: 0.3  # First 30% as burn-in
+
+    # Convergence criteria
+    Rminus1_stop: 0.01  # Stop when R-1 < 0.01
+    Rminus1_cl_stop: 0.2
+    max_tries: 1000
+
+    # Adaptive proposal (Hamiltonian-like efficiency)
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 2.0
+    learn_proposal_Rminus1_max_early: 30.0
+    learn_proposal_Rminus1_min: 0.0
+
+    # Dragging for faster convergence
+    drag: true
+    oversample_power: 0.4
+
+    # Output and monitoring
+    callback_every: 60  # Print progress every minute
+    check_every: 60
+    output_every: 60s
+    resume: false
+    covmat: auto
+    covmat_scale: 1.0
+
+# Debug options
+debug: false
+stop_at_error: false
+
+# GetDist settings for plotting
+get_dist:
+  ignore_rows: 0.3  # Ignore first 30% for plotting

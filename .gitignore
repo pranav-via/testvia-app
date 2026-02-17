@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Outputs
+outputs/
+logs/
+checkpoints/
+wandb/
+*.log
+
+# Data
+data/
+datasets/
+
+# Model checkpoints
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Temporary files
+*.tmp
+temp/
+tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lightning
+lightning_logs/
+
+# Mobile App (React Native / Expo)
+mobile/node_modules/
+mobile/.expo/
+mobile/expo-shared/
+mobile/dist/
+mobile/web-build/
+mobile/.expo-shared/
+mobile/.vscode/
+mobile/.idea/
+mobile/*.log
+mobile/.DS_Store
+mobile/watchman/
+mobile/.yarn/
+mobile/.eas/
+mobile/pnpm-lock.yaml
+mobile/yarn.lock
