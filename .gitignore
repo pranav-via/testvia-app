@@ -66,3 +66,20 @@ Thumbs.db
 
 # Lightning
 lightning_logs/
+
+# Mobile App (React Native / Expo)
+mobile/node_modules/
+mobile/.expo/
+mobile/expo-shared/
+mobile/dist/
+mobile/web-build/
+mobile/.expo-shared/
+mobile/.vscode/
+mobile/.idea/
+mobile/*.log
+mobile/.DS_Store
+mobile/watchman/
+mobile/.yarn/
+mobile/.eas/
+mobile/pnpm-lock.yaml
+mobile/yarn.lock

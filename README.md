@@ -602,6 +602,192 @@ Solution: `pip install camb` (or `classy` for CLASS)
 2. Jastrzebski, S., et al. (2020). "Three mechanisms of weight decay regularization." ICLR.
 3. Yang, G., et al. (2022). "The edge of stability." NeurIPS.
 
+---
+
+# CodeLearn - Mobile Coding Learning App
+
+This repository also includes a **standalone mobile coding learning app** built with React Native and Expo. The app allows users to code on the go with built-in JavaScript execution.
+
+## Features
+
+- **Project Management**: Create, rename, delete multiple coding projects
+- **Code Editor**: WebView-based editor with syntax highlighting using CodeMirror
+- **File Management**: Add, rename, and delete files within projects
+- **On-Device Execution**: Run JavaScript code directly on your device (offline)
+- **Terminal Output**: View console output, errors, and execution time
+- **Dark/Light Theme**: Customize your coding experience
+- **Editor Settings**: Adjustable font size, tab size, and word wrap
+
+## Installation & Setup
+
+### Prerequisites
+
+- Node.js 20+. Use the provided `.nvmrc`: `nvm use` or `nvm install`
+- Expo CLI: `npm install -g expo-cli`
+- For iOS: Xcode (on macOS) or use Expo Go
+- For Android: Android Studio with SDK or use Expo Go
+
+### Quick Start
+
+```bash
+# Navigate to the mobile directory
+cd mobile
+
+# Install dependencies
+npm install
+
+# Start the development server
+npx expo start
+
+# On another terminal, run on your preferred platform:
+npx expo start --ios      # iOS Simulator (requires macOS)
+npx expo start --android  # Android Emulator or connected device
+npx expo start --web      # Web browser
+```
+
+### Using Expo Go (Easiest)
+
+1. Install the **Expo Go** app on your mobile device (iOS/Android)
+2. Run `npx expo start`
+3. Scan the QR code with Expo Go
+4. Your app will load on your device
+
+### Running on Emulator/Simulator
+
+#### iOS (macOS only)
+```bash
+npx expo start --ios
+```
+
+#### Android
+```bash
+# Start Android Studio and launch an emulator first
+npx expo start --android
+```
+
+## App Usage
+
+### Creating a Project
+1. Open the app and tap the **+** button
+2. Enter a project name
+3. A new project with `main.js` will be created
+
+### Writing Code
+1. Tap on a project to open it
+2. The editor loads with syntax highlighting
+3. Write or edit your JavaScript code
+4. Changes are auto-saved
+
+### Running Code
+1. Open a project and write your code
+2. Tap the **Play** button in the editor header
+3. View output, errors, and execution time in the Run screen
+
+### Managing Files
+1. In the editor, tap the file name dropdown
+2. Tap the **+** to create new files
+3. Long-press a file or tap the **X** to delete it
+
+### Settings
+- Navigate to the Settings tab
+- Toggle dark/light theme
+- Adjust font size (10-24)
+- Set tab size (2 or 4 spaces)
+- Enable/disable word wrap
+
+## Current Limitations (MVP)
+
+- **JavaScript only**: Only JavaScript can be executed on-device
+- **No autocomplete**: Basic syntax highlighting only
+- **No debugger**: Output is console-based
+- **Execution timeout**: 5-second limit for safety
+
+## Future Enhancements
+
+Planned features include:
+- Python execution (via Pyodide WASM)
+- TypeScript support (with transpilation)
+- Code autocomplete
+- Multiple file tabs
+- Import/export projects (zip)
+- Cloud execution for other languages
+- Built-in tutorials and lessons
+
+## Project Structure
+
+```
+mobile/
+├── src/
+│   ├── App.tsx              # App entry point
+│   ├── navigation/          # React Navigation setup
+│   ├── screens/             # Screen components
+│   │   ├── ProjectsScreen.tsx
+│   │   ├── EditorScreen.tsx
+│   │   ├── RunScreen.tsx
+│   │   └── SettingsScreen.tsx
+│   ├── components/          # Reusable components
+│   │   └── CodeEditorWebView.tsx
+│   ├── services/            # Business logic
+│   │   ├── projectStore.ts  # Project/file persistence
+│   │   └── runner.ts        # Code execution
+│   ├── theme/               # Styling configuration
+│   └── types/               # TypeScript types
+├── assets/                  # Expo assets (icons, splash)
+├── package.json             # Dependencies
+├── app.json                 # Expo config
+└── tsconfig.json            # TypeScript config
+```
+
+## Technical Details
+
+### Storage
+- **Metadata**: AsyncStorage for project list and settings
+- **File Contents**: expo-file-system for actual code files
+- **Location**: `FileSystem.documentDirectory/projects/`
+
+### Code Execution
+- Uses JavaScript `eval()` wrapped in async function
+- Console output is captured and redirected
+- 5-second timeout for safety
+- Error boundary catches and displays errors
+
+### Editor
+- CodeMirror 6 loaded via CDN in WebView
+- Message bridge between React Native and WebView
+- Debounced change detection (300ms)
+- Supports JavaScript, Python, TypeScript, HTML, CSS, JSON syntax
+
+### Navigation
+- Bottom tab navigation for main screens
+- Stack navigation for editor and run screens
+- Type-safe navigation with TypeScript
+
+## Troubleshooting
+
+###Metro bundler issues
+```bash
+cd mobile
+npm start -- --clear
+```
+
+### iOS build fails
+```bash
+cd mobile
+rm -rf ios/Pods ios/Podfile.lock
+npx pod-install
+npx expo start --ios
+```
+
+### Android build fails
+```bash
+cd mobile
+npx expo start --android --clear
+```
+
+### WebView not loading
+- Ensure you have an internet connection (CodeMirror loads from CDN)
+- Check emulator/simulator network settings
+
 ## License
 
 MIT License
