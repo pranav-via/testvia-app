@@ -1,0 +1,13 @@
+month,sales_revenue,sales_profit,units_sold
+Jan,100,40,10
+Feb,120,45,12
+Mar,115,42,11
+Apr,140,55,14
+May,135,52,13
+Jun,160,65,16
+Jul,155,62,15
+Aug,180,75,18
+Sep,175,72,17
+Oct,200,85,20
+Nov,195,82,19
+Dec,220,95,22
