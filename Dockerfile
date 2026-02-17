@@ -1,41 +1,55 @@
-# Dockerfile for [Project Name]
-# This is a placeholder Dockerfile to be customized for your project
+# Dockerfile for Settlers of Catan Web Application
 
-# Stage 1: Build stage (if applicable)
-# FROM [base-image] as builder
-# WORKDIR /app
-# COPY . .
-# RUN [build command]
-
-# Stage 2: Runtime stage
-FROM [base-runtime-image]
+# Stage 1: Build stage
+FROM python:3.12-slim as builder
 
 WORKDIR /app
 
+# Install build dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml ./
+
 # Install dependencies
-# COPY [package files]
-# RUN [install command]
+RUN pip install --no-cache-dir -e .[dev]
+
+# Stage 2: Runtime stage
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install runtime dependencies only
+COPY pyproject.toml ./
+RUN pip install --no-cache-dir flask && \
+    apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
 
 # Copy application code
-COPY . .
+COPY src/ ./src/
+COPY templates/ ./templates/
+COPY static/ ./static/
+
+# Create non-root user
+RUN useradd -m -u 1000 catan && \
+    chown -R catan:catan /app
+
+USER catan
 
 # Set environment variables
-# ENV NODE_ENV=production
-# ENV PORT=3000
+ENV PYTHONUNBUFFERED=1
+ENV FLASK_APP=catan.app
+ENV FLASK_ENV=production
+ENV PORT=5000
 
-# Expose default port
-# EXPOSE 3000
+# Expose port
+EXPOSE 5000
 
 # Health check
-# HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-#   CMD [health-check-command]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:5000/api/health || exit 1
 
 # Run the application
-# CMD [start command]
-
-# Example common commands:
-# For Node.js: CMD ["node", "index.js"]
-# For Python: CMD ["python", "main.py"]
-# For Go (binary): CMD ["./app"]
-
-# NOTE: Customize this Dockerfile based on your project's specific needs
+CMD ["python", "-m", "catan.app"]

@@ -1,5 +1,4 @@
-# Docker Compose configuration for [Project Name]
-# This is a placeholder to be customized for your project
+# Docker Compose configuration for Settlers of Catan
 
 version: '3.8'
 
@@ -7,48 +6,16 @@ services:
   # Main application service
   app:
     build: .
-    container_name: [project-name]-app
+    container_name: catan-app
     ports:
-      - "3000:3000"  # Change to your app's port
+      - "5000:5000"
     environment:
-      - NODE_ENV=production  # Adjust based on your runtime
-      # Add other environment variables
-    volumes:
-      # Mount volumes if needed for development
-      # - .:/app
-    depends_on:
-      # Add service dependencies if any
-      # - database
-      # - redis
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+      - PORT=5000
     restart: unless-stopped
 
-  # Database service (example - uncomment if needed)
-  # database:
-  #   image: postgres:15
-  #   container_name: [project-name]-db
-  #   environment:
-  #     POSTGRES_USER: user
-  #     POSTGRES_PASSWORD: password
-  #     POSTGRES_DB: app_db
-  #   ports:
-  #     - "5432:5432"
-  #   volumes:
-  #     - postgres_data:/var/lib/postgresql/data
-  #   restart: unless-stopped
-
-  # Redis service (example - uncomment if needed)
-  # redis:
-  #   image: redis:7-alpine
-  #   container_name: [project-name]-redis
-  #   ports:
-  #     - "6379:6379"
-  #   restart: unless-stopped
-
-# Volumes for persistent data
-# volumes:
-#   postgres_data:
-
 # Networks (if needed)
-# networks:
-#   default:
-#     name: [project-name]-network
+networks:
+  default:
+    name: catan-network
