@@ -21,3 +21,24 @@ wandb>=0.15.0
 # Optional: LoRA support for parameter-efficient fine-tuning
 peft>=0.6.0
 bitsandbytes>=0.41.0
+
+# === Cosmology Pipeline Dependencies ===
+
+# Bayesian inference framework
+cobaya>=3.5
+
+# MCMC analysis and plotting
+getdist>=1.4
+
+# Data I/O for cosmology catalogs
+astropy>=5.0
+fitsio>=1.1.0
+
+# HTTP requests for data downloading
+requests>=2.28.0
+
+# Cosmology theory codes (choose one):
+# CAMB (recommended for speed)
+camb>=1.5.0
+# OR CLASS (alternative):
+# classy>=3.0
