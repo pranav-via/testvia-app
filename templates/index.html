@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Task Manager</h1>
+            <p class="task-counts">
+                <strong>{{ active_count }}</strong> active tasks
+                {% if completed_count > 0 %}
+                • <strong>{{ completed_count }}</strong> completed
+                {% endif %}
+            </p>
+        </header>
+
+        <!-- Add Task Form -->
+        <form class="add-task-form" action="/tasks" method="post">
+            <input 
+                type="text" 
+                name="title" 
+                placeholder="Add a new task..." 
+                autofocus
+            >
+            <button type="submit">Add Task</button>
+        </form>
+
+        <!-- Error Message -->
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+
+        <!-- Filter Links -->
+        <div class="filters">
+            <a href="/?filter=all" class="{% if filter == 'all' %}active{% endif %}">All</a>
+            <a href="/?filter=active" class="{% if filter == 'active' %}active{% endif %}">Active</a>
+            <a href="/?filter=completed" class="{% if filter == 'completed' %}active{% endif %}">Completed</a>
+        </div>
+
+        <!-- Task List -->
+        <ul class="task-list">
+            {% for task in tasks %}
+            <li class="task {% if task.completed %}completed{% endif %}">
+                <form class="toggle-form" action="/tasks/{{ task.id }}/toggle" method="post">
+                    <input type="submit" value="{{ '✓' if task.completed else '○' }}" class="toggle-btn">
+                </form>
+
+                <span class="task-title">{{ task.title }}</span>
+
+                <div class="task-actions">
+                    {% if not task.completed %}
+                    <form class="edit-form" action="/tasks/{{ task.id }}/edit" method="post">
+                        <input type="hidden" name="filter" value="{{ filter }}">
+                        <input 
+                            type="text" 
+                            name="title" 
+                            value="{{ task.title }}"
+                            placeholder="Edit task..."
+                            class="edit-input"
+                        >
+                        <button type="submit" class="edit-btn">Save</button>
+                    </form>
+                    {% endif %}
+
+                    <form class="delete-form" action="/tasks/{{ task.id }}/delete" method="post" onsubmit="return confirm('Delete this task?')">
+                        <input type="hidden" name="filter" value="{{ filter }}">
+                        <button type="submit" class="delete-btn">✕</button>
+                    </form>
+                </div>
+            </li>
+            {% else %}
+            <li class="empty-state">
+                {% if filter == 'active' %}
+                    No active tasks. Great job!
+                {% elif filter == 'completed' %}
+                    No completed tasks yet. Get started!
+                {% else %}
+                    No tasks yet. Add one above!
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
